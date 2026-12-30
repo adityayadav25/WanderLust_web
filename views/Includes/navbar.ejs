@@ -181,13 +181,28 @@
                     <% } %>
 
 
+
                         <% if(typeof currentUser !=="undefined" && currentUser) { %>
+
+                            <!-- My Bookings -->
+                            <li class="nav-item">
+
+                                <a class="nav-link" href="/bookings/my">
+                                    <i class="fa-solid fa-calendar-check"></i>
+                                    My Bookings
+                                </a>
+
+                            </li>
+
                             <!-- Logout -->
                             <li class="nav-item">
+
                                 <a class="nav-link user-btn" href="/logout">
                                     <b>Logout</b>
                                 </a>
+
                             </li>
+
                             <% } %>
             </ul>
         </div>

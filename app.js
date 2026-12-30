@@ -14,7 +14,7 @@ const session = require("express-session");
 const flash = require("connect-flash");
 const passport = require("passport");
 const LocalStrategy = require("passport-local");
-
+const bookingRouter = require("./route/booking.js");
 
 const listingRouter = require("./route/listing.js");
 const reviewRouter = require("./route/review.js");
@@ -87,12 +87,17 @@ app.use((req, res, next) => {
 
 app.use("/listings", listingRouter);
 app.use("/listings/:id/reviews", reviewRouter);
+app.use("/bookings", bookingRouter);
 app.use("/", userRouter);
+
 
 app.get("/", (req, res) => {
     res.redirect("/listings");
 });
 
+app.get("/favicon.ico", (req, res) => {
+    res.status(204).end();
+});
 
 app.use((req, res, next) => {
     console.log("404 REQUEST:", req.method, req.originalUrl);
@@ -100,9 +105,6 @@ app.use((req, res, next) => {
 });
 
 
-app.get("/favicon.ico", (req, res) => {
-    res.status(204).end();
-});
 
 app.use((err, req, res, next) => {
     const statusCode = err?.statusCode || 500;

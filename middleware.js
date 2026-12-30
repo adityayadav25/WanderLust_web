@@ -2,6 +2,7 @@ const Listing = require("./models/listing.js");
 const Review = require("./models/review.js");
 const ExpressError = require("./utils/ExpressError.js");
 const { listingSchema, reviewSchema } = require("./schema.js");
+const { bookingSchema } = require("./schema.js");
 
 module.exports.isLoggedIn = (req, res, next) => {
      if(!req.isAuthenticated()){
@@ -55,10 +56,34 @@ module.exports.validateReview = (req, res, next) => {
 
 module.exports.isReviewAuthor = async (req, res, next) => {
     let { id, reviewId } = req.params;
-        let review = await Review.findById(reviewId);
-        if (!review.author._id.equals(res.locals.currentUser._id)) {
-           req.flash("error", "You are not author of this review!");
-           return res.redirect(`/listings/${id}`);
-        }
-        next();
-}
+
+    let review = await Review.findById(reviewId);
+
+    if (!review) {
+        req.flash("error", "Review not found!");
+        return res.redirect(`/listings/${id}`);
+    }
+
+    if (!review.author.equals(res.locals.currentUser._id)) {
+        req.flash("error", "You are not author of this review!");
+        return res.redirect(`/listings/${id}`);
+    }
+
+    next();
+};
+
+
+
+module.exports.validateBooking = (req, res, next) => {
+    const { error } = bookingSchema.validate(req.body);
+
+    if (error) {
+        const errMsg = error.details
+            .map((el) => el.message)
+            .join(",");
+
+        throw new ExpressError(400, errMsg);
+    }
+
+    next();
+};
