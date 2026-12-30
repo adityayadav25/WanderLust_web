@@ -1,12 +1,359 @@
-<footer class="f-info">
-    <div class="social-icon">
-      <i class="fa-brands fa-square-facebook"></i>
-      <i class="fa-brands fa-square-instagram"></i>
-      <i class="fa-brands fa-linkedin"></i>
+<style>
+
+/* ============================
+   WANDERLUST PREMIUM FOOTER
+============================ */
+
+.wander-footer {
+    background: #171923;
+    color: #fff;
+    padding: 55px 7% 20px;
+    margin-top: 70px;
+}
+
+/* Newsletter */
+
+.footer-newsletter {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    padding-bottom: 40px;
+}
+
+.footer-tag {
+    color: #fe626b;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.footer-newsletter h2 {
+    font-size: 30px;
+    font-weight: 750;
+    margin: 10px 0;
+    color: #fff;
+}
+
+.footer-newsletter p {
+    color: #a7a9b4;
+    font-size: 14px;
+    margin: 0;
+    line-height: 1.7;
+}
+
+.footer-newsletter-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 23px;
+    border-radius: 10px;
+    background: #fe424d;
+    color: #fff;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 650;
+    white-space: nowrap;
+    transition: 0.3s;
+}
+
+.footer-newsletter-btn:hover {
+    background: #e93642;
+    color: #fff;
+    transform: translateY(-3px);
+}
+
+/* Divider */
+
+.footer-divider {
+    height: 1px;
+    background: rgba(255, 255, 255, 0.10);
+    margin: 15px 0 40px;
+}
+
+/* Main Footer */
+
+.footer-main {
+    display: grid;
+    grid-template-columns: 1.7fr 1fr 1fr 1fr;
+    gap: 45px;
+    padding-bottom: 20px;
+}
+
+/* Brand */
+
+.footer-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 27px;
+    font-weight: 800;
+    color: #fff;
+    text-decoration: none;
+    margin-bottom: 18px;
+}
+
+.footer-logo i {
+    color: #fe424d;
+    font-size: 27px;
+}
+
+.footer-logo span {
+    color: #fe424d;
+}
+
+.footer-brand p {
+    max-width: 310px;
+    color: #a7a9b4;
+    font-size: 13px;
+    line-height: 1.9;
+    margin-bottom: 23px;
+}
+
+/* Social Icons */
+
+.footer-socials {
+    display: flex;
+    gap: 11px;
+}
+
+.footer-socials a {
+    width: 39px;
+    height: 39px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: #252936;
+    color: #d5d6dc;
+    text-decoration: none;
+    font-size: 15px;
+    transition: all 0.3s ease;
+}
+
+.footer-socials a:hover {
+    background: #fe424d;
+    color: #fff;
+    transform: translateY(-4px);
+}
+
+/* Footer Links */
+
+.footer-column {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.footer-column h4 {
+    color: #fff;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.footer-column a {
+    width: fit-content;
+    color: #a7a9b4;
+    text-decoration: none;
+    font-size: 13px;
+    transition: all 0.3s ease;
+}
+
+.footer-column a:hover {
+    color: #fe626b;
+    transform: translateX(4px);
+}
+
+/* Bottom Footer */
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.footer-bottom p {
+    color: #9295a1;
+    font-size: 12px;
+    margin: 0;
+}
+
+.footer-bottom-links {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.footer-bottom-links a,
+.footer-bottom-links span {
+    color: #9295a1;
+    text-decoration: none;
+    font-size: 12px;
+    transition: 0.3s;
+}
+
+.footer-bottom-links a:hover {
+    color: #fe626b;
+}
+
+.footer-bottom-links i {
+    color: #fe424d;
+    margin: 0 3px;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+    .footer-main {
+        grid-template-columns: 1.5fr 1fr 1fr;
+        gap: 35px;
+    }
+
+    .footer-brand {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 600px) {
+    .wander-footer {
+        padding: 40px 22px 20px;
+        margin-top: 45px;
+    }
+
+    .footer-newsletter {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+    }
+
+    .footer-newsletter h2 {
+        font-size: 25px;
+    }
+
+    .footer-main {
+        grid-template-columns: 1fr 1fr;
+        gap: 35px 20px;
+    }
+
+    .footer-brand {
+        grid-column: 1 / -1;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .footer-bottom-links {
+        gap: 15px;
+    }
+}
+
+@media (max-width: 360px) {
+    .footer-main {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+
+
+
+<footer class="wander-footer">
+
+    <!-- Newsletter Section -->
+    <div class="footer-newsletter">
+        <div>
+            <span class="footer-tag">STAY INSPIRED</span>
+            <h2>Find your next getaway.</h2>
+            <p>Discover unique stays and unforgettable experiences around the world.</p>
+        </div>
+
+        <a href="/listings" class="footer-newsletter-btn">
+            Explore Stays <i class="fa-solid fa-arrow-right"></i>
+        </a>
     </div>
-    <div>&copy; WonderLust pvt ltd</div>
-    <div class="info-links">
-        <a href="/privacy">Privacy</a>
-        <a href="/terms">Terms</a>
+
+    <div class="footer-divider"></div>
+
+    <!-- Main Footer -->
+    <div class="footer-main">
+
+        <!-- Brand -->
+        <div class="footer-brand">
+            <a href="/listings" class="footer-logo">
+                <i class="fa-solid fa-house"></i>
+                Wander<span>lust</span>
+            </a>
+
+            <p>
+                Discover beautiful places, unique homes and unforgettable
+                experiences. Your next adventure begins with Wanderlust.
+            </p>
+
+            <div class="footer-socials">
+                <a href="#" aria-label="Facebook">
+                    <i class="fa-brands fa-facebook-f"></i>
+                </a>
+
+                <a href="#" aria-label="Instagram">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+
+                <a href="#" aria-label="LinkedIn">
+                    <i class="fa-brands fa-linkedin-in"></i>
+                </a>
+
+                <a href="#" aria-label="X">
+                    <i class="fa-brands fa-x-twitter"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- Explore -->
+        <div class="footer-column">
+            <h4>Explore</h4>
+            <a href="/listings">All Stays</a>
+            <a href="/listings/new">List Your Property</a>
+            <a href="/bookings/my">My Bookings</a>
+            <a href="/signup">Create Account</a>
+        </div>
+
+        <!-- Company -->
+        <div class="footer-column">
+            <h4>Company</h4>
+            <a href="/listings">About Wanderlust</a>
+            <a href="/listings">Our Community</a>
+            <a href="/listings">Explore Destinations</a>
+        </div>
+
+        <!-- Support -->
+        <div class="footer-column">
+            <h4>Support</h4>
+            <a href="/privacy">Privacy Policy</a>
+            <a href="/terms">Terms & Conditions</a>
+            <a href="/login">Login Help</a>
+            <a href="/signup">Join Us</a>
+        </div>
+
     </div>
+
+    <div class="footer-divider"></div>
+
+    <!-- Bottom Footer -->
+    <div class="footer-bottom">
+        <p>
+            &copy; <%= new Date().getFullYear() %> Wanderlust Pvt. Ltd.
+            All rights reserved.
+        </p>
+
+        <div class="footer-bottom-links">
+            <a href="/privacy">Privacy</a>
+            <a href="/terms">Terms</a>
+            <span>Made with <i class="fa-solid fa-heart"></i></span>
+        </div>
+    </div>
+
 </footer>

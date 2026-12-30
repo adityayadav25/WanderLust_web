@@ -1,66 +1,401 @@
 <% layout("/layout/boilerplate.ejs") %>
-    <div class="row mt-2">
-        <div class="col-12 col-md-8 offset-md-2">
-            <h3>Create New Listing</h3>
-            <form method="POST" action="/listings" novalidate class="needs-validation" enctype="multipart/form-data">
-                <div class="mb-3">
-                    <label for="title" class="form-label">Title</label>
-                    <input name="listing[title]" placeholder="Add a catchy title" type="text" class="form-control"
-                        required>
-                    <div class="invalid-feedback">Title should be valid</div>
-                </div>
 
-                <div class="mb-3">
-                    <label for="description" class="form-label">Description</label>
-                    <textarea name="listing[description]" type="text" class="form-control" required></textarea>
-                    <div class="invalid-feedback">Write a short Description</div>
-                </div>
+<style>
+    body {
+        background: #fafafa;
+    }
 
-                <div class="mb-3">
-                    <label for="image" class="form-label">Upload Image</label>
-                    <input name="listing[image]" type="file" class="form-control" required>
-                </div>
+    /* Main Container */
+    .create-container {
+        max-width: 850px;
+        margin: 35px auto 60px;
+        padding: 0 15px;
+    }
 
-                <div class="row">
-                    <div class="mb-3 col-md-4">
-                        <label for="price" class="form-label">Price</label>
-                        <input name="listing[price]" placeholder="Ex: 1200" class="form-control" required>
-                        <div class="invalid-feedback">Price Should be valid</div>
-                    </div>
+    /* Heading */
+    .form-heading {
+        text-align: center;
+        margin-bottom: 30px;
+    }
 
-                    <div class="mb-3 col-md-8">
-                        <label for="country" class="form-label">Country</label>
-                        <input name="listing[country]" placeholder="Ex: India" type="text" class="form-control"
-                            required>
-                        <div class="invalid-feedback">Country Should be valid</div>
-                    </div>
+    .form-heading .heading-icon {
+        width: 65px;
+        height: 65px;
+        background: #fff0f1;
+        color: #fe424d;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 20px;
+        font-size: 1.7rem;
+        margin: 0 auto 15px;
+    }
 
-                    <div class="mb-3">
-                        <label for="category" class="form-label">Category</label>
-                        <select name="listing[category]" id="category" class="form-control" required>
-                            <option value="">Select category</option>
-                            <option value="Trending">Trending</option>
-                            <option value="Rooms">Rooms</option>
-                            <option value="Mountain-city">Mountain-city</option>
-                            <option value="Mountains">Mountains</option>
-                            <option value="Artic">Artic</option>
-                            <option value="Castles">Castles</option>
-                            <option value="Farms">Farms</option>
-                            <option value="Amazing Pools">Amazing Pools</option>
-                            <option value="Boats">Boats</option>
-                            <option value="Domes">Domes</option>
-                        </select>
-                    </div>
+    .form-heading h2 {
+        font-size: 2rem;
+        font-weight: 750;
+        color: #222;
+        margin-bottom: 8px;
+    }
 
-                </div>
-                <div class="mb-3">
-                    <label for="location" class="form-label">Location</label>
-                    <input name="listing[location]" placeholder="Vadodara, Gujarat" type="text" class="form-control"
-                        required>
-                    <div class="invalid-feedback">Location Should be valid</div>
-                </div>
+    .form-heading p {
+        color: #777;
+        font-size: 0.95rem;
+    }
 
-                <button class="btn mb-3">Add</button>
-            </form>
+    /* Form Card */
+    .listing-form-card {
+        background: #fff;
+        border: 1px solid #e8e8e8;
+        border-radius: 20px;
+        padding: 35px;
+        box-shadow: 0 8px 30px rgba(0,0,0,0.05);
+    }
+
+    /* Section Heading */
+    .form-section-title {
+        font-size: 1.15rem;
+        font-weight: 700;
+        color: #222;
+        margin-bottom: 20px;
+    }
+
+    .form-section-title i {
+        color: #fe424d;
+        margin-right: 8px;
+    }
+
+    /* Labels */
+    .form-label {
+        font-weight: 600;
+        font-size: 0.9rem;
+        color: #333;
+        margin-bottom: 8px;
+    }
+
+    /* Inputs */
+    .listing-form-card .form-control {
+        min-height: 48px;
+        border: 1px solid #dedede;
+        border-radius: 10px;
+        padding: 10px 14px;
+        font-size: 0.93rem;
+        transition: all 0.3s ease;
+        background-color: #fff;
+    }
+
+    .listing-form-card textarea.form-control {
+        min-height: 120px;
+        resize: vertical;
+    }
+
+    .listing-form-card .form-control:focus {
+        border-color: #fe424d;
+        box-shadow: 0 0 0 3px rgba(254,66,77,0.10);
+    }
+
+    .listing-form-card input[type="file"] {
+        padding: 10px;
+        cursor: pointer;
+    }
+
+    .listing-form-card input[type="file"]::file-selector-button {
+        background: #fff0f1;
+        border: none;
+        color: #fe424d;
+        border-radius: 6px;
+        padding: 6px 12px;
+        margin-right: 12px;
+        cursor: pointer;
+        font-weight: 600;
+    }
+
+    /* Form Divider */
+    .form-divider {
+        border: 0;
+        border-top: 1px solid #eee;
+        margin: 25px 0;
+    }
+
+    /* Submit Button */
+    .add-listing-btn {
+        width: 100%;
+        background: #fe424d;
+        color: #fff;
+        border: none;
+        border-radius: 12px;
+        padding: 14px;
+        font-size: 1rem;
+        font-weight: 700;
+        transition: all 0.3s ease;
+        margin-top: 10px;
+    }
+
+    .add-listing-btn:hover {
+        background: #e63946;
+        color: #fff;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(254,66,77,0.25);
+    }
+
+    .add-listing-btn i {
+        margin-right: 8px;
+    }
+
+    .form-note {
+        text-align: center;
+        color: #888;
+        font-size: 0.82rem;
+        margin-top: 18px;
+        margin-bottom: 0;
+    }
+
+    /* Responsive */
+    @media(max-width: 576px) {
+        .create-container {
+            margin-top: 22px;
+        }
+
+        .listing-form-card {
+            padding: 22px 17px;
+            border-radius: 16px;
+        }
+
+        .form-heading h2 {
+            font-size: 1.65rem;
+        }
+    }
+</style>
+
+
+<div class="container create-container">
+
+    <!-- Heading -->
+    <div class="form-heading">
+
+        <div class="heading-icon">
+            <i class="fa-solid fa-house-circle-check"></i>
         </div>
+
+        <h2>Create Your Listing</h2>
+
+        <p>Share your beautiful place with travelers around the world.</p>
+
     </div>
+
+
+    <!-- Form Card -->
+    <div class="listing-form-card">
+
+        <form
+            method="POST"
+            action="/listings"
+            novalidate
+            class="needs-validation"
+            enctype="multipart/form-data">
+
+            <!-- Basic Details -->
+            <h5 class="form-section-title">
+                <i class="fa-solid fa-circle-info"></i>
+                Basic Information
+            </h5>
+
+            <div class="mb-3">
+
+                <label for="title" class="form-label">
+                    Listing Title
+                </label>
+
+                <input
+                    name="listing[title]"
+                    id="title"
+                    placeholder="Ex: Beautiful villa near the beach"
+                    type="text"
+                    class="form-control"
+                    required>
+
+                <div class="invalid-feedback">
+                    Please enter a valid listing title.
+                </div>
+
+            </div>
+
+
+            <div class="mb-3">
+
+                <label for="description" class="form-label">
+                    Description
+                </label>
+
+                <textarea
+                    name="listing[description]"
+                    id="description"
+                    class="form-control"
+                    placeholder="Describe your property, facilities and special features..."
+                    required></textarea>
+
+                <div class="invalid-feedback">
+                    Please write a short description.
+                </div>
+
+            </div>
+
+
+            <hr class="form-divider">
+
+
+            <!-- Image -->
+            <h5 class="form-section-title">
+                <i class="fa-solid fa-image"></i>
+                Property Image
+            </h5>
+
+            <div class="mb-3">
+
+                <label for="image" class="form-label">
+                    Upload Property Image
+                </label>
+
+                <input
+                    name="listing[image]"
+                    id="image"
+                    type="file"
+                    accept="image/*"
+                    class="form-control"
+                    required>
+
+                <div class="invalid-feedback">
+                    Please upload a property image.
+                </div>
+
+            </div>
+
+
+            <hr class="form-divider">
+
+
+            <!-- Pricing -->
+            <h5 class="form-section-title">
+                <i class="fa-solid fa-indian-rupee-sign"></i>
+                Pricing & Location
+            </h5>
+
+            <div class="row">
+
+                <div class="mb-3 col-md-4">
+
+                    <label for="price" class="form-label">
+                        Price Per Night (₹)
+                    </label>
+
+                    <input
+                        name="listing[price]"
+                        id="price"
+                        placeholder="Ex: 1200"
+                        type="number"
+                        min="1"
+                        class="form-control"
+                        required>
+
+                    <div class="invalid-feedback">
+                        Please enter a valid price.
+                    </div>
+
+                </div>
+
+
+                <div class="mb-3 col-md-8">
+
+                    <label for="country" class="form-label">
+                        Country
+                    </label>
+
+                    <input
+                        name="listing[country]"
+                        id="country"
+                        placeholder="Ex: India"
+                        type="text"
+                        class="form-control"
+                        required>
+
+                    <div class="invalid-feedback">
+                        Please enter a valid country.
+                    </div>
+
+                </div>
+
+
+                <div class="mb-3 col-md-12">
+
+                    <label for="location" class="form-label">
+                        Property Location
+                    </label>
+
+                    <input
+                        name="listing[location]"
+                        id="location"
+                        placeholder="Ex: Vadodara, Gujarat"
+                        type="text"
+                        class="form-control"
+                        required>
+
+                    <div class="invalid-feedback">
+                        Please enter a valid location.
+                    </div>
+
+                </div>
+
+
+                <div class="mb-3 col-md-12">
+
+                    <label for="category" class="form-label">
+                        Property Category
+                    </label>
+
+                    <select
+                        name="listing[category]"
+                        id="category"
+                        class="form-control"
+                        required>
+
+                        <option value="">Select property category</option>
+                        <option value="Trending">Trending</option>
+                        <option value="Rooms">Rooms</option>
+                        <option value="Mountain-city">Mountain-city</option>
+                        <option value="Mountains">Mountains</option>
+                        <option value="Artic">Artic</option>
+                        <option value="Castles">Castles</option>
+                        <option value="Farms">Farms</option>
+                        <option value="Amazing Pools">Amazing Pools</option>
+                        <option value="Boats">Boats</option>
+                        <option value="Domes">Domes</option>
+
+                    </select>
+
+                    <div class="invalid-feedback">
+                        Please select a category.
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Submit -->
+            <button type="submit" class="btn add-listing-btn">
+
+                <i class="fa-solid fa-plus"></i>
+                Add Your Listing
+
+            </button>
+
+            <p class="form-note">
+                <i class="fa-solid fa-shield-halved"></i>
+                Make sure all property details are correct before submitting.
+            </p>
+
+        </form>
+
+    </div>
+
+</div>

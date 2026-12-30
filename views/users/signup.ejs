@@ -1,24 +1,263 @@
 <% layout("/layout/boilerplate.ejs") %>
 
-    <div class="row mt-2">
-        <h2  class="col-12 col-md-6 offset-md-3">SignUp on Wanderlust</h2>
-        <div class="col-12 col-md-6 offset-md-3">
-           <form action="/signup" method="POST" class="needs-validation" novalidate>
-               <div class="mb-3">
-                    <label for="username" class="form-label">Username</label>
-                    <input name="username" id="username" placeholder="Enter username" type="text" class="form-control" required>
-                    <div class="invalid-feedback">Looks Good!</div>
-                </div>
-                 <div class="mb-3">
-                    <label for="email" class="form-label">Email</label>
-                    <input name="email" id="email" placeholder="Enter email" type="email" class="form-control" required>
-                    <div class="invalid-feedback">Looks Good!</div>
-                </div>
-                 <div class="mb-3">
-                    <label for="password" class="form-label">Password</label>
-                    <input name="password" id="password" placeholder="Enter password" type="password" class="form-control" required>
-                </div>
-                <button class="btn btn-success">SignUp</button>
-           </form>
+<style>
+
+.signup-page {
+    min-height: 85vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 45px 15px;
+    background: linear-gradient(135deg, #fff5f5, #fff 50%, #fff0f1);
+}
+
+.signup-card {
+    width: 100%;
+    max-width: 460px;
+    background: #fff;
+    padding: 38px 35px;
+    border-radius: 22px;
+    border: 1px solid #f1e4e4;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.08);
+    animation: signupFade 0.5s ease;
+}
+
+.signup-icon {
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff0f1;
+    color: #fe424d;
+    border-radius: 18px;
+    font-size: 28px;
+}
+
+.signup-heading {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.signup-heading h2 {
+    font-size: 27px;
+    font-weight: 750;
+    color: #222;
+    margin-bottom: 8px;
+}
+
+.signup-heading p {
+    color: #888;
+    font-size: 14px;
+    margin: 0;
+}
+
+.signup-card .form-label {
+    font-weight: 600;
+    font-size: 14px;
+    color: #333;
+    margin-bottom: 9px;
+}
+
+.signup-input {
+    height: 52px;
+    border: 1px solid #e5e5e5;
+    border-radius: 11px;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.signup-input:focus-within {
+    border-color: #fe424d;
+    box-shadow: 0 0 0 3px rgba(254, 66, 77, 0.10);
+}
+
+.signup-input .input-group-text {
+    background: #fff;
+    border: none;
+    color: #999;
+    padding-left: 16px;
+}
+
+.signup-input .form-control {
+    border: none;
+    box-shadow: none;
+    font-size: 14px;
+    padding-left: 10px;
+}
+
+.signup-input .form-control::placeholder {
+    color: #aaa;
+}
+
+.signup-btn {
+    width: 100%;
+    height: 52px;
+    border: none;
+    border-radius: 11px;
+    background: #fe424d;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 650;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(254, 66, 77, 0.20);
+}
+
+.signup-btn:hover {
+    background: #e93642;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(254, 66, 77, 0.28);
+}
+
+.signup-footer {
+    text-align: center;
+    margin-top: 25px;
+}
+
+.signup-footer p {
+    color: #777;
+    font-size: 14px;
+    margin: 0;
+}
+
+.signup-footer a {
+    color: #fe424d;
+    font-weight: 650;
+    text-decoration: none;
+}
+
+.signup-footer a:hover {
+    text-decoration: underline;
+}
+
+.signup-bottom {
+    border-top: 1px solid #eee;
+    margin-top: 25px;
+    padding-top: 18px;
+    text-align: center;
+    color: #999;
+    font-size: 12px;
+}
+
+.signup-bottom i {
+    color: #2eaa72;
+    margin-right: 5px;
+}
+
+@keyframes signupFade {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 480px) {
+    .signup-page {
+        padding: 25px 12px;
+    }
+
+    .signup-card {
+        padding: 30px 22px;
+    }
+
+    .signup-heading h2 {
+        font-size: 24px;
+    }
+}
+
+</style>
+
+
+
+<div class="signup-page">
+    <div class="signup-card">
+
+        <div class="signup-icon">
+            <i class="fa-solid fa-house"></i>
         </div>
+
+        <div class="signup-heading">
+            <h2>Create Account</h2>
+            <p>Join Wanderlust and start exploring.</p>
+        </div>
+
+        <form action="/signup" method="POST" class="needs-validation" novalidate>
+
+            <div class="mb-4">
+                <label for="username" class="form-label">Username</label>
+
+                <div class="input-group signup-input">
+                    <span class="input-group-text">
+                        <i class="fa-regular fa-user"></i>
+                    </span>
+
+                    <input name="username" id="username"
+                        placeholder="Choose a username"
+                        type="text" class="form-control" required>
+                </div>
+
+                <div class="invalid-feedback">
+                    Please enter a username.
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <label for="email" class="form-label">Email Address</label>
+
+                <div class="input-group signup-input">
+                    <span class="input-group-text">
+                        <i class="fa-regular fa-envelope"></i>
+                    </span>
+
+                    <input name="email" id="email"
+                        placeholder="Enter your email"
+                        type="email" class="form-control" required>
+                </div>
+
+                <div class="invalid-feedback">
+                    Please enter a valid email.
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <label for="password" class="form-label">Password</label>
+
+                <div class="input-group signup-input">
+                    <span class="input-group-text">
+                        <i class="fa-solid fa-lock"></i>
+                    </span>
+
+                    <input name="password" id="password"
+                        placeholder="Create a password"
+                        type="password" class="form-control" required>
+                </div>
+
+                <div class="invalid-feedback">
+                    Please create a password.
+                </div>
+            </div>
+
+            <button type="submit" class="signup-btn">
+                Create Account <i class="fa-solid fa-arrow-right ms-2"></i>
+            </button>
+
+        </form>
+
+        <div class="signup-footer">
+            <p>Already have an account?
+                <a href="/login">Login</a>
+            </p>
+        </div>
+
+        <div class="signup-bottom">
+            <i class="fa-solid fa-shield-halved"></i>
+            Your information is safe and secure.
+        </div>
+
     </div>
+</div>
