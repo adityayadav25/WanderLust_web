@@ -14,8 +14,6 @@ router.route("/login")
 .get(loginForm)
 .post(saveRedirectUrl, passport.authenticate("local", {failureRedirect: "/login", failureFlash: true}), logIn);
 
-
-//logout route
 router.get("/logout", logOut);
 
 module.exports = router;

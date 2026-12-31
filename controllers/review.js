@@ -1,7 +1,7 @@
 const Listing = require("../models/listing.js");
 const Review = require("../models/review.js");
 
-//Create Reviews route
+
 module.exports.createReview = async (req, res)=>{
   let listing = await Listing.findById(req.params.id);
   let newRew = new Review(req.body.review);
@@ -20,7 +20,7 @@ listing.reviews.push(newRew);
 };
 
 
-//Delete Review route
+
 module.exports.deleteReview = async (req, res)=> {
     let {id, reviewId} = req. params;
     await Listing.findByIdAndUpdate(id, {$pull: {reviews: reviewId}});

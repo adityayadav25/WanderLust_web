@@ -162,6 +162,13 @@
         font-size: 13px;
     }
 
+    .flex{
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 10px;
+    }
+
     .navbar-nav {
         align-items: center;
         gap: 10px;
@@ -224,6 +231,98 @@
             padding: 0.6rem 0.8rem;
         }
     }
+
+    .user-profile-btn {
+        width: 43px;
+        height: 43px;
+        border: 1px solid #dddddd;
+        border-radius: 50%;
+        background: #fff;
+        color: #444;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 19px;
+        transition: all 0.3s ease;
+    }
+
+    .adi{
+        width: 43px;
+        height: 43px;
+        border: 1px solid #dddddd;
+        border-radius: 50%; 
+         display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        background: red;
+        transition: all 0.3s ease;
+        font-size: 19px;
+    }
+
+    .adi:hover {
+        border-color: #7f696d;
+        color: black;
+        box-shadow: 0 3px 12px rgba(0, 0, 0, 0.10);
+    }
+    .user-profile-btn:hover {
+        border-color: #ff385c;
+        color: #ff385c;
+        box-shadow: 0 3px 12px rgba(0, 0, 0, 0.10);
+    }
+
+    .user-menu {
+        width: 240px;
+        padding: 10px;
+        margin-top: 12px !important;
+        border: none;
+        border-radius: 15px;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+    }
+
+    .user-menu-header {
+        padding: 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .user-menu-header strong {
+        font-size: 15px;
+        color: #222;
+    }
+
+    .user-menu-header small {
+        font-size: 12px;
+        color: #888;
+    }
+
+    .user-menu .dropdown-item {
+        padding: 11px 12px;
+        border-radius: 8px;
+        font-size: 14px;
+        color: #333;
+        transition: 0.2s;
+        margin-top: .50rem;
+    }
+
+    .user-menu .dropdown-item:hover {
+        background: #fff1f3;
+        color: #ff385c;
+    }
+
+    .user-menu .dropdown-item i {
+        width: 18px;
+    }
+
+    .user-menu .logout-item {
+        color: #e63946;
+    }
+
+    .user-menu .logout-item:hover {
+        background: #fff0f0;
+        color: #d62828;
+    }
 </style>
 
 
@@ -259,15 +358,6 @@
 
 
             <ul class="navbar-nav ms-lg-auto mb-0">
-
-                <li class="nav-item">
-                    <a class="nav-link" href="/listings/new">
-                        <i class="fa-solid fa-house-circle-check me-1"></i>
-                        Airbnb your home
-                    </a>
-                </li>
-
-
                 <% if(typeof currentUser==="undefined" || !currentUser) { %>
 
                     <li class="nav-item">
@@ -295,14 +385,88 @@
                                 </a>
                             </li>
 
-                            <li class="nav-item">
-                                <a class="nav-link user-btn" href="/logout">
-                                    <i class="fa-solid fa-right-from-bracket me-1"></i>
-                                    Logout
-                                </a>
-                            </li>
-                     <% } %>
-              </ul>
+
+
+                            <% if (typeof currentUser !=="undefined" && currentUser) { %>
+                                <!-- Logged In User Dropdown -->
+                                <li class="nav-item dropdown user-dropdown">
+
+                                    <button class="user-profile-btn" type="button" data-bs-toggle="dropdown"
+                                        aria-expanded="false">
+
+                                        <i class="fa-regular fa-user"></i>
+                                    </button>
+
+                                    <ul class="dropdown-menu dropdown-menu-end user-menu">
+
+                                        <!-- User Information -->
+                                        <li class="user-menu-header">
+                                            <strong class="flex">
+                                                <i class="fa-regular fa-user adi"></i>
+                                                <%= currentUser.username %>
+                                            </strong>
+                                            <small>Welcome to Wanderlust</small>
+                                        </li>
+
+                                        <li>
+                                            <hr class="dropdown-divider">
+                                        </li>
+
+                                        <li class="nav-item">
+                                            <a class="nav-link" href="/listings/new">
+                                                <i class="fa-solid fa-house-circle-check me-1"></i>
+                                                Airbnb your home
+                                            </a>
+                                        </li>
+
+                                        <!-- Your Airbnb -->
+                                        <li>
+                                            <a class="dropdown-item" href="/listings">
+                                                <i class="fa-solid fa-house me-2"></i>
+                                                Your Airbnb
+                                            </a>
+                                        </li>
+
+                                        <!-- My Bookings -->
+                                        <li>
+                                            <a class="dropdown-item" href="/bookings/my">
+                                                <i class="fa-solid fa-calendar-check me-2"></i>
+                                                My Bookings
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <hr class="dropdown-divider">
+                                        </li>
+
+                                        <!-- Logout -->
+                                        <li>
+                                            <a class="dropdown-item logout-item" href="/logout">
+                                                <i class="fa-solid fa-right-from-bracket me-2"></i>
+                                                Logout
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </li>
+
+                                <% } else { %>
+                                    <!-- Logged Out User -->
+                                    <li class="nav-item">
+                                        <a class="nav-link user-btn" href="/signup">
+                                            <i class="fa-solid fa-user-plus me-2"></i>
+                                            Signup
+                                        </a>
+                                    </li>
+
+                                    <li class="nav-item">
+                                        <a class="nav-link login-btn" href="/login">
+                                            <i class="fa-solid fa-right-to-bracket me-2"></i>
+                                            Login
+                                        </a>
+                                    </li>
+                                    <% } %>
+                                        <% } %>
+            </ul>
         </div>
     </div>
 </nav>

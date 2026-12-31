@@ -16,11 +16,8 @@ router.route("/")
 .post(isLoggedIn, upload.single("listing[image]"), validateListing, wrapAsync(createRoute));
 
 
-//Search seggestions
+
 router.get("/suggestions", searchSuggestions);
-
-
-//New route
 router.get("/new", isLoggedIn, newRoute);
 
 
@@ -30,7 +27,7 @@ router.route("/:id")
 .delete(isLoggedIn, isOwner, wrapAsync(deleteRoute));
 
 
-//edit route
+
 router.get("/:id/edit", isLoggedIn, isOwner, wrapAsync(editRoute));
 
 

@@ -124,6 +124,14 @@
          margin-top: 20px;
       }
 
+
+      .starability-result {
+         transform: scale(0.50);
+         transform-origin: left center;
+         margin-bottom: 5px !important;
+      }
+
+
       @media(max-width: 768px) {
          .property-container {
             margin: 20px auto 40px;
@@ -146,12 +154,10 @@
 
 
    <div class="container property-container">
-
-      <!-- Property Heading -->
       <div class="mb-4">
 
          <h2 class="property-title">
-            <%= listing.title %>
+            📍 <%= listing.title %>
          </h2>
 
          <div class="property-location">
@@ -162,21 +168,15 @@
       </div>
 
 
-      <!-- Property Image -->
       <div class="mb-4">
-
          <img src="<%= listing.image.url %>" class="property-image" alt="<%= listing.title %>">
-
       </div>
 
 
       <div class="row g-5">
 
-         <!-- Left Side: Property Details -->
          <div class="col-lg-7">
-
             <div class="property-content">
-
                <div class="property-info">
 
                   <h4 class="fw-bold mb-2">
@@ -192,9 +192,7 @@
                </div>
 
 
-               <!-- Description -->
                <div class="property-info mt-4">
-
                   <h5 class="fw-bold mb-3">
                      <i class="fa-solid fa-circle-info text-danger me-2"></i>
                      About this property
@@ -203,13 +201,11 @@
                   <p class="property-description mb-0">
                      <%= listing.description %>
                   </p>
-
                </div>
 
 
-               <!-- Location -->
-               <div class="property-info mt-4">
 
+               <div class="property-info mt-4">
                   <h5 class="fw-bold mb-3">
                      <i class="fa-solid fa-map-marker-alt text-danger me-2"></i>
                      Property Location
@@ -222,13 +218,11 @@
                   <p class="text-muted mb-0">
                      <%= listing.country %>
                   </p>
-
                </div>
 
 
-               <!-- Owner Actions -->
-               <% if (currentUser && listing.owner._id.equals(currentUser._id)) { %>
 
+               <% if (currentUser && listing.owner._id.equals(currentUser._id)) { %>
                   <div class="owner-actions d-flex gap-3 mt-4">
 
                      <a href="/listings/<%= listing._id %>/edit" class="btn btn-outline-dark">
@@ -242,19 +236,14 @@
                            <i class="fa-solid fa-trash me-1"></i>
                            Delete Property
                         </button>
-
                      </form>
-
                   </div>
-
                   <% } %>
-
             </div>
 
 
-            <!-- Reviews Section -->
-            <div class="mt-5">
 
+            <div class="mt-5">
                <h3 class="review-heading">
                   <i class="fa-solid fa-star text-warning me-2"></i>
                   Guest Reviews
@@ -262,18 +251,14 @@
 
 
                <% if (currentUser) { %>
-
                   <div class="card border-0 shadow-sm rounded-4 mb-4">
-
                      <div class="card-body p-4">
-
                         <h5 class="fw-bold mb-3">
                            Share your experience
                         </h5>
 
                         <form method="POST" action="/listings/<%= listing._id %>/reviews" novalidate
                            class="needs-validation">
-
                            <div class="mb-3">
 
                               <label class="form-label fw-semibold">
@@ -325,37 +310,27 @@
                            <button class="btn btn-danger px-4">
                               Submit Review
                            </button>
-
                         </form>
-
                      </div>
-
                   </div>
-
                   <% } %>
 
 
-                     <!-- All Reviews -->
-                     <% if (listing.reviews.length> 0) { %>
 
+                     <% if (listing.reviews.length> 0) { %>
                         <div class="row g-3">
 
                            <% for (let review of listing.reviews) { %>
-
                               <div class="col-md-6">
-
                                  <div class="review-card">
 
                                     <div class="d-flex align-items-center gap-2">
-
                                        <div class="rounded-circle bg-danger-subtle
                                             text-danger d-flex align-items-center
                                             justify-content-center" style="width:42px;height:42px;">
 
                                           <i class="fa-solid fa-user"></i>
-
                                        </div>
-
                                        <div>
 
                                           <div class="review-user">
@@ -365,9 +340,7 @@
                                           <small class="text-muted">
                                              Guest Review
                                           </small>
-
                                        </div>
-
                                     </div>
 
 
@@ -388,23 +361,16 @@
                                              <i class="fa-solid fa-trash me-1"></i>
                                              Delete Review
                                           </button>
-
                                        </form>
-
                                        <% } %>
-
                                  </div>
-
                               </div>
-
                               <% } %>
-
                         </div>
 
                         <% } else { %>
 
                            <div class="text-center py-5 bg-light rounded-4">
-
                               <i class="fa-regular fa-comment-dots fs-1 text-muted"></i>
 
                               <h5 class="mt-3">
@@ -414,9 +380,7 @@
                               <p class="text-muted mb-0">
                                  Be the first guest to review this property.
                               </p>
-
                            </div>
-
                            <% } %>
 
             </div>
@@ -424,13 +388,10 @@
          </div>
 
 
-         <!-- Right Side: Booking Card -->
+
          <div class="col-lg-5">
-
             <div class="booking-card">
-
                <div class="d-flex justify-content-between align-items-center mb-3">
-
                   <div>
                      <span class="booking-price">
                         &#8377;<%= listing.price.toLocaleString("en-IN") %>
@@ -448,9 +409,7 @@
 
                </div>
 
-
                <hr>
-
 
                <h5 class="fw-bold mb-2">
                   Ready for your next trip?
@@ -495,8 +454,6 @@
 
       </div>
 
-
-      <!-- Map Section -->
       <div class="mt-5">
 
          <hr>
@@ -509,7 +466,6 @@
          <div id="map" data-coordinates='<%= JSON.stringify(listing.geometry.coordinates) %>'></div>
 
       </div>
-
    </div>
 
 

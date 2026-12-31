@@ -13,7 +13,7 @@ const {
 } = require("../controllers/booking.js");
 
 
-// My Bookings
+
 router.get(
     "/my",
     isLoggedIn,
@@ -21,7 +21,6 @@ router.get(
 );
 
 
-// New Booking Form
 router.get(
     "/listings/:id/new",
     isLoggedIn,
@@ -29,7 +28,6 @@ router.get(
 );
 
 
-// Create Booking
 router.post(
     "/listings/:id",
     isLoggedIn,
@@ -38,7 +36,7 @@ router.post(
 );
 
 
-// Cancel Booking
+
 router.post(
     "/:bookingId/cancel",
     isLoggedIn,

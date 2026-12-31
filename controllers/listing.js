@@ -1,6 +1,6 @@
 const Listing = require("../models/listing.js");
 
-//index route
+
 module.exports.indexRoute = async (req, res, next) => {
     try {
         const { search, category } = req.query;
@@ -33,7 +33,7 @@ module.exports.indexRoute = async (req, res, next) => {
 };
 
 
-//Search Suggestions
+
 module.exports.searchSuggestions = async (req, res, next) => {
     try {
         const { search } = req.query;
@@ -59,12 +59,12 @@ module.exports.searchSuggestions = async (req, res, next) => {
 };
 
 
-//New route
+
 module.exports.newRoute = (req, res) => {
     res.render("listing/new.ejs")
 };
 
-//Show route
+
 module.exports.showRoute = (async (req, res, next) => {
     let { id } = req.params;
     const listing = await Listing.findById(id)
@@ -78,7 +78,7 @@ module.exports.showRoute = (async (req, res, next) => {
 });
 
 
-//Create route
+
 module.exports.createRoute = async (req, res, next) => {
     let url = req.file.path;
     let filename = req.file.filename;
@@ -115,7 +115,7 @@ module.exports.createRoute = async (req, res, next) => {
 };
 
 
-//Edit route
+
 module.exports.editRoute = async (req, res, next) => {
     let { id } = req.params;
     const listing = await Listing.findById(id);
@@ -130,7 +130,7 @@ module.exports.editRoute = async (req, res, next) => {
 
 
 
-//Update route
+
 module.exports.updateRoute = async (req, res, next) => {
     let { id } = req.params;
     let updatedListing = await Listing.findByIdAndUpdate(

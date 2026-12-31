@@ -1,11 +1,11 @@
 const User = require("../models/user.js");
 
-//signup form
+
 module.exports.signUpForm = (req, res)=>{
     res.render("users/signup.ejs");
 }
 
-//Signup route
+
 module.exports.signUp = async (req ,res)=>{
    try {
     let {username, email, password} = req.body;
@@ -26,13 +26,13 @@ module.exports.signUp = async (req ,res)=>{
 }
 
 
-//login form
+
 module.exports.loginForm = (req, res)=>{
     res.render("users/login.ejs");
 }
 
 
-//logIn
+
 module.exports.logIn = async (req ,res)=>{
    req.flash("success", "Welcome back to WanderLust!");
    let redirectUrl = res.locals.redirectUrl || "/listings"
@@ -40,7 +40,7 @@ module.exports.logIn = async (req ,res)=>{
 };
 
 
-//logOut
+
 module.exports.logOut = (req ,res)=>{
     req.logout((err)=>{
         if(err){

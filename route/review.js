@@ -7,12 +7,8 @@ const {validateReview, isLoggedIn, isReviewAuthor} = require("../middleware.js")
 const { createReview, deleteReview } = require("../controllers/review.js");
 
 
-
-//Reviews route
 router.post("/", isLoggedIn, validateReview, wrapAsync(createReview));
 
-
-//Delete Review route
 router.delete("/:reviewId", isLoggedIn, isReviewAuthor, wrapAsync(deleteReview));
 
 
